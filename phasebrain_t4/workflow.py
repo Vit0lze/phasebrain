@@ -194,7 +194,7 @@ def run_pilot(drive, *, budget=BUDGET_SECONDS, setup_seconds=0.0):
                 telemetry["status"] = "ok"
         records = evaluation / "records.jsonl"
         if records.is_file():
-            csv_export([json.loads(row) for row in records.read_text().splitlines()], folder / "answers.csv")
+            csv_export([json.loads(row) for row in records.read_text(encoding="utf-8").split("\n")], folder / "answers.csv")
     except (Exception, KeyboardInterrupt) as error:
         telemetry["error_type"] = type(error).__name__
         print(f"Etapa parcial: {type(error).__name__}: {error}")
