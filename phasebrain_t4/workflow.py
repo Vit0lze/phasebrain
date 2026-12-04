@@ -205,11 +205,11 @@ def baseline_probes(checkpoint):
     import torch
     from phasebrain_t4.pb_arch_models import Model
     from phasebrain_t4.pb_arch_train import VOCAB_SIZE
-    from phasebrain_t4.pilot import BASELINE_JOB
+    from phasebrain_t4.pilot import BASELINE_JOB, load_training_checkpoint
 
     spec = BASELINE_JOB
     model = Model(VOCAB_SIZE, spec["width"], spec["depth"], spec["recipe"], spec["max_seq"])
-    saved = torch.load(checkpoint, map_location="cpu", weights_only=True)
+    saved = load_training_checkpoint(checkpoint)
     if saved["step"] != 512:
         raise ValueError("As sondas exigem o checkpoint final de 512 passos.")
     model.load_state_dict(saved["model"])
