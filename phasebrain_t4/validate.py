@@ -106,6 +106,7 @@ class ArchitectureAdapter:
     context_mode = "finite_window"
 
     def __init__(self, torch, device, args):
+        from phasebrain_t4.pilot import load_training_checkpoint
         from pb_arch_models import Model
         from pb_arch_train import BOS, BYTE, EOS, PAD, SEP, VOCAB_SIZE
 
@@ -124,7 +125,7 @@ class ArchitectureAdapter:
             VOCAB_SIZE, config["width"], config["depth"], config["recipe"], self.window,
             ternary=config.get("ternary", False), refinement_steps=config.get("refinement_steps", 0),
         )
-        saved = torch.load(args.checkpoint, map_location="cpu", weights_only=True)
+        saved = load_training_checkpoint(args.checkpoint)
         if not isinstance(saved, dict) or "model" not in saved:
             raise ValueError("Checkpoint lacks the expected model state dictionary")
         self.model.load_state_dict(saved["model"])
