@@ -122,7 +122,7 @@ def _read_jsonl(path_or_rows: str | Path | list[dict[str, str]]) -> tuple[list[t
         path = Path(path_or_rows).expanduser().resolve(strict=True)
         raw = path.read_bytes()
         label = str(path)
-        rows = [json.loads(line) for line in raw.decode("utf-8").splitlines() if line.strip()]
+        rows = [json.loads(line) for line in raw.decode("utf-8").split("\n") if line.strip()]
     examples: list[tuple[str, str]] = []
     for index, row in enumerate(rows):
         if not isinstance(row, dict) or not isinstance(row.get("prompt"), str) or not isinstance(row.get("answer"), str):
