@@ -103,7 +103,7 @@ def preflight(device_index: int = 0) -> dict[str, Any]:
         "host_nvidia_smi": driver,
         "nvidia_smi_executable": shutil.which("nvidia-smi"),
         "nvcc_version": nvcc_version,
-        "pytorch": torch.__version__,
+        "pytorch": str(torch.__version__),
         "pytorch_cuda_build": torch.version.cuda,
         "python": sys.version,
         "platform": platform.platform(),
@@ -111,6 +111,12 @@ def preflight(device_index: int = 0) -> dict[str, Any]:
         "vram_total_mib": round(total / MIB, 2),
         **_ram_info(),
     }
+
+
+def load_training_checkpoint(path):
+    # Older PhaseBrain checkpoints serialized torch.__version__ as TorchVersion.
+    with torch.serialization.safe_globals([torch.torch_version.TorchVersion]):
+        return torch.load(path, map_location="cpu", weights_only=True)
 
 
 def _read_jsonl(path_or_rows: str | Path | list[dict[str, str]]) -> tuple[list[tuple[str, str]], dict[str, Any]]:
@@ -201,7 +207,7 @@ def run_baseline(
     resume_cpu_rng = None
     resume_cuda_rng = None
     if resume_from is not None:
-        saved = torch.load(Path(resume_from), map_location="cpu", weights_only=True)
+        saved = load_training_checkpoint(Path(resume_from))
         if saved.get("signature") != signature:
             raise ValueError("Resume checkpoint does not match baseline architecture/corpus.")
         model.load_state_dict(saved["model"])
