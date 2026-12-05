@@ -1,0 +1,21 @@
+{
+  "status": "draft_not_selectable",
+  "candidate_stage_number": 2,
+  "stage_label": "Etapa 0002",
+  "source_hypotheses": ["12.txt", "13.txt", "14.txt", "15.txt"],
+  "required_before_manifest": [
+    "publish modules and record full source commit SHA",
+    "run controlled T4 pilots and save measurement receipts",
+    "integrate official 1000-question evaluator, logits and complete traces",
+    "run hypothesis-specific probes, ablations and interruption/resume checks",
+    "measure upper runtime and finalization costs"
+  ],
+  "jobs": [
+    {"id":"cce","source":"12.txt","module":"phasebrain_t4/architectures/cce.py","corpus":"/content/drive/MyDrive/PhaseBrain/gsm8k-train.jsonl","width":96,"steps":512,"seed":41,"lr":0.0003,"finalize_reserve_seconds":900},
+    {"id":"notario","source":"13.txt","module":"phasebrain_t4/architectures/notario.py","corpus":"/content/drive/MyDrive/PhaseBrain/gsm8k-train.jsonl","width":96,"steps":512,"seed":41,"lr":0.0003,"finalize_reserve_seconds":900},
+    {"id":"cf","source":"14.txt","module":"phasebrain_t4/architectures/cf.py","corpus":"/content/drive/MyDrive/PhaseBrain/gsm8k-train.jsonl","width":96,"steps":512,"seed":41,"lr":0.0003,"finalize_reserve_seconds":900},
+    {"id":"caucao","source":"15.txt","module":"phasebrain_t4/architectures/caucao.py","corpus":"/content/drive/MyDrive/PhaseBrain/gsm8k-train.jsonl","width":96,"steps":512,"seed":41,"lr":0.0003,"finalize_reserve_seconds":900}
+  ],
+  "manifest": "manifests/etapa_0002.json",
+  "selectable": false
+}

@@ -1,0 +1,167 @@
+{
+  "status": "draft_not_selectable",
+  "candidate_stage_number": 1,
+  "corpus": "/content/drive/MyDrive/PhaseBrain/gsm8k-train.jsonl",
+  "corpus_note": "Use o caminho real de Path(drive) / gsm8k-train.jsonl no Colab.",
+  "required_before_manifest": [
+    "publicar código em commit e registrar SHA completo",
+    "integrar avaliação oficial de 1000 perguntas, logits e traces",
+    "integrar gates de emissão específicos por arquitetura ao avaliador oficial (inclui ABSTAIN do TLM)",
+    "executar sondas específicas e teste de retomada em NVIDIA T4",
+    "medir limite superior real ponta a ponta de cada job e do salvamento/ZIP",
+    "criar measurement_receipt rastreável para cada duração"
+  ],
+  "jobs": [
+    {
+      "id": "tear",
+      "corpus": "/content/drive/MyDrive/PhaseBrain/gsm8k-train.jsonl",
+      "arch": {
+        "width": 96,
+        "depth": 4,
+        "max_seq": 128
+      },
+      "seq_len": 128,
+      "steps": 512,
+      "seed": 41,
+      "val_every": 64,
+      "val_examples": 64,
+      "test_examples": 128
+    },
+    {
+      "id": "cantus",
+      "corpus": "/content/drive/MyDrive/PhaseBrain/gsm8k-train.jsonl",
+      "arch": {
+        "width": 96,
+        "depth": 4,
+        "max_seq": 128
+      },
+      "seq_len": 128,
+      "steps": 512,
+      "seed": 41,
+      "val_every": 64,
+      "val_examples": 64,
+      "test_examples": 128
+    },
+    {
+      "id": "lr_llm",
+      "corpus": "/content/drive/MyDrive/PhaseBrain/gsm8k-train.jsonl",
+      "arch": {
+        "width": 96,
+        "depth": 4,
+        "max_seq": 128
+      },
+      "seq_len": 128,
+      "steps": 512,
+      "seed": 41,
+      "val_every": 64,
+      "val_examples": 64,
+      "test_examples": 128
+    },
+    {
+      "id": "cadenza",
+      "corpus": "/content/drive/MyDrive/PhaseBrain/gsm8k-train.jsonl",
+      "arch": {
+        "width": 96,
+        "depth": 4,
+        "max_seq": 128
+      },
+      "seq_len": 128,
+      "steps": 512,
+      "seed": 41,
+      "val_every": 64,
+      "val_examples": 64,
+      "test_examples": 128
+    },
+    {
+      "id": "litoteca",
+      "corpus": "/content/drive/MyDrive/PhaseBrain/gsm8k-train.jsonl",
+      "arch": {
+        "width": 96,
+        "depth": 4,
+        "max_seq": 128
+      },
+      "seq_len": 128,
+      "steps": 512,
+      "seed": 41,
+      "val_every": 64,
+      "val_examples": 64,
+      "test_examples": 128
+    },
+    {
+      "id": "prumo",
+      "corpus": "/content/drive/MyDrive/PhaseBrain/gsm8k-train.jsonl",
+      "arch": {
+        "width": 96,
+        "depth": 4,
+        "max_seq": 128
+      },
+      "seq_len": 128,
+      "steps": 512,
+      "seed": 41,
+      "val_every": 64,
+      "val_examples": 64,
+      "test_examples": 128
+    },
+    {
+      "id": "c3",
+      "corpus": "/content/drive/MyDrive/PhaseBrain/gsm8k-train.jsonl",
+      "arch": {
+        "width": 96,
+        "depth": 4,
+        "max_seq": 128
+      },
+      "seq_len": 128,
+      "steps": 512,
+      "seed": 41,
+      "val_every": 64,
+      "val_examples": 64,
+      "test_examples": 128
+    },
+    {
+      "id": "popperlm",
+      "corpus": "/content/drive/MyDrive/PhaseBrain/gsm8k-train.jsonl",
+      "arch": {
+        "width": 96,
+        "depth": 4,
+        "max_seq": 128
+      },
+      "seq_len": 128,
+      "steps": 512,
+      "seed": 41,
+      "val_every": 64,
+      "val_examples": 64,
+      "test_examples": 128
+    },
+    {
+      "id": "contrato",
+      "corpus": "/content/drive/MyDrive/PhaseBrain/gsm8k-train.jsonl",
+      "arch": {
+        "width": 96,
+        "depth": 4,
+        "max_seq": 128
+      },
+      "seq_len": 128,
+      "steps": 512,
+      "seed": 41,
+      "val_every": 64,
+      "val_examples": 64,
+      "test_examples": 128
+    },
+    {
+      "id": "tlm",
+      "corpus": "/content/drive/MyDrive/PhaseBrain/gsm8k-train.jsonl",
+      "arch": {
+        "width": 96,
+        "depth": 4,
+        "max_seq": 128
+      },
+      "seq_len": 128,
+      "steps": 512,
+      "seed": 41,
+      "val_every": 64,
+      "val_examples": 64,
+      "test_examples": 128,
+      "lambda_tension": 0.05
+    }
+  ]
+}

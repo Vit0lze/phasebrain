@@ -1,0 +1,30 @@
+{
+  "status": "draft_not_selectable",
+  "candidate_stage_number": null,
+  "stage_label": null,
+  "position_1_based": null,
+  "jobs_index_0_based": null,
+  "job_id": "cantus_cadencia",
+  "module": "phasebrain_t4/architectures/cantus_cadencia.py",
+  "entrypoint": "run(job, output, deadline)",
+  "job": {
+    "id": "cantus_cadencia",
+    "corpus": "/content/drive/MyDrive/PhaseBrain/gsm8k-train.jsonl",
+    "width": 96,
+    "depth": 4,
+    "steps": 512,
+    "seed": 41,
+    "lr": 0.0003,
+    "finalize_reserve_seconds": 900
+  },
+  "manifest": null,
+  "selectable": false,
+  "pending": [
+    "select a separate queue position without replacing the stage 1 cantus",
+    "publish architecture code and record its full source commit SHA",
+    "run and receipt a controlled NVIDIA T4 pilot",
+    "integrate the official 1000-question evaluator, output logits, and cadence traces",
+    "run tension AUROC, gate/controller/motive ablations, and interrupted-resume checks",
+    "measure an upper runtime and finalization time before creating the stage manifest"
+  ]
+}
